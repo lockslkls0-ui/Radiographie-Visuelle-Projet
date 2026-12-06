@@ -22,6 +22,7 @@ func _init():
 \t\tm.menu_accueil._on_nouvelle(); yield(self, "idle_frame"); _s("02_Creation_Partie"); m.menu_accueil.menu_creat.visible = false
 \t\tm.menu_accueil.visible = false; self.paused = false
 \t\tyield(self, "idle_frame"); yield(self, "idle_frame"); _s("03_Gameplay_Houailou_HUD")
+		m.armes.arme_idx = 2; m.armes.debloquees[2] = true; m.armes.tirer(m.joueur.position, Vector2.RIGHT, m, m.projectiles); yield(self, "idle_frame"); yield(self, "idle_frame"); _s("18_Tir_Balistique_Calibre12")
 \t\tm.hud.carte_panel.visible = true; yield(self, "idle_frame"); _s("04_Grande_Carte_M"); m.hud.carte_panel.visible = false
 \t\tif m.get("trophees_ui") != null: m.trophees_ui.basculer(); yield(self, "idle_frame"); _s("05_Salle_1020_Trophees_H"); m.trophees_ui.basculer()
 \t\tif m.get("geo") != null: m.geo.basculer_panneau(); yield(self, "idle_frame"); _s("06_Geopolitique_33_Communes_N"); m.geo.basculer_panneau()
@@ -30,11 +31,12 @@ func _init():
 \t\tm.hud.aide_panel.visible = true; yield(self, "idle_frame"); _s("09_Menu_Commandes"); m.hud.aide_panel.visible = false
 \t\tif m.get("menu_pause") != null: m.menu_pause.basculer(); yield(self, "idle_frame"); _s("10_Menu_Pause_Echap"); m.menu_pause._on_options(); yield(self, "idle_frame"); _s("11_Options_Jeu"); m.menu_pause._on_reprendre()
 \t\tif m.hud.get("save_panel") != null: m.hud.save_panel.rafraichir(); m.hud.save_panel.visible = true; yield(self, "idle_frame"); _s("12_Sauvegardes_F5"); m.hud.save_panel.visible = false
-\t\tm.joueur.position = Vector2(0, 0); m.joueur.cam.zoom = Vector2(1.4, 1.4); yield(self, "idle_frame"); _s("13_Noumea_Centre_Jour")
+\t\tfor loc in [["13_Kone_Coeur_Voh", -20.9385, 164.6565, 2.2], ["14_Bourail_Plage", -21.568, 165.495, 1.5], ["15_Ile_des_Pins", -22.665, 167.485, 1.8], ["16_Noumea_Centre", -22.2758, 166.458, 1.3]]:
+			m.joueur.position = m.monde.gps_vers_jeu(loc[1], loc[2]); m.joueur.cam.zoom = Vector2(loc[3], loc[3]); yield(self, "idle_frame"); yield(self, "idle_frame"); _s(loc[0])
 \t\tfor ch in m.get_children():
 \t\t\tif ch.get("heure_jeu") != null: ch.heure_jeu = 22.5
 \t\tm.est_nuit = true; m.lumieres.torche_active = true
-\t\tyield(self, "idle_frame"); yield(self, "idle_frame"); _s("14_Noumea_Nuit_Eclairages")
+\t\tyield(self, "idle_frame"); yield(self, "idle_frame"); _s("17_Noumea_Nuit_Eclairages")
 \tquit()
 func _s(n : String):
 \tvar im = get_root().get_texture().get_data(); im.flip_y(); im.save_png("{out_dir}/" + n + ".png")
